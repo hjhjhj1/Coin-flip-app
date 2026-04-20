@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抛硬币应用</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>抛硬币应用</h1>
+            <nav class="mode-tabs">
+                <button class="tab-btn active" data-mode="flip">经典抛硬币</button>
+                <button class="tab-btn" data-mode="decision">多决策模式</button>
+                <button class="tab-btn" data-mode="settings">自定义设置</button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="flip-mode" class="mode-section active">
+                <div class="coin-container">
+                    <div class="coin" id="coin">
+                        <div class="coin-face coin-heads">
+                            <div class="coin-design">
+                                <div class="coin-portrait"></div>
+                                <div class="coin-text" id="heads-label">正面</div>
+                            </div>
+                        </div>
+                        <div class="coin-face coin-tails">
+                            <div class="coin-design">
+                                <div class="coin-pattern"></div>
+                                <div class="coin-text" id="tails-label">反面</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-display" id="result-display">
+                    <p>点击按钮或按空格键开始抛硬币</p>
+                </div>
+
+                <div class="controls">
+                    <button class="primary-btn" id="flip-btn">抛硬币</button>
+                </div>
+
+                <div class="stats-section">
+                    <div class="stats-summary">
+                        <div class="stat-item">
+                            <span class="stat-value" id="heads-count">0</span>
+                            <span class="stat-label">正面</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="tails-count">0</span>
+                            <span class="stat-label">反面</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="total-count">0</span>
+                            <span class="stat-label">总计</span>
+                        </div>
+                    </div>
+                    <button class="secondary-btn" id="clear-stats">清空统计</button>
+                </div>
+
+                <div class="history-section">
+                    <h3>最近 50 次记录</h3>
+                    <div class="history-list" id="history-list">
+                        <p class="empty-history">暂无记录</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="decision-mode" class="mode-section">
+                <div class="decision-container">
+                    <div class="decision-input-area">
+                        <h3>输入你的选择</h3>
+                        <p class="hint">每行输入一个选项，至少需要 2 个选项</p>
+                        <textarea id="decision-options" placeholder="例如：&#10;吃火锅&#10;吃烧烤&#10;吃日料&#10;吃川菜"></textarea>
+                        <button class="primary-btn" id="make-decision-btn">让硬币决定</button>
+                    </div>
+
+                    <div class="coin-container decision-coin">
+                        <div class="coin" id="decision-coin">
+                            <div class="coin-face coin-heads">
+                                <div class="coin-design">
+                                    <div class="decision-text" id="decision-heads">?</div>
+                                </div>
+                            </div>
+                            <div class="coin-face coin-tails">
+                                <div class="coin-design">
+                                    <div class="decision-text" id="decision-tails">?</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="decision-result" id="decision-result">
+                        <p>输入选项后开始决定</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="settings-mode" class="mode-section">
+                <div class="settings-container">
+                    <div class="setting-group">
+                        <h3>硬币皮肤</h3>
+                        <div class="skin-options">
+                            <label class="skin-option">
+                                <input type="radio" name="coin-skin" value="gold" checked>
+                                <div class="skin-preview gold-skin"></div>
+                                <span>经典金币</span>
+                            </label>
+                            <label class="skin-option">
+                                <input type="radio" name="coin-skin" value="game">
+                                <div class="skin-preview game-skin"></div>
+                                <span>游戏币</span>
+                            </label>
+                            <label class="skin-option">
+                                <input type="radio" name="coin-skin" value="silver">
+                                <div class="skin-preview silver-skin"></div>
+                                <span>银币</span>
+                            </label>
+                            <label class="skin-option">
+                                <input type="radio" name="coin-skin" value="copper">
+                                <div class="skin-preview copper-skin"></div>
+                                <span>铜币</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>自定义标签</h3>
+                        <div class="label-settings">
+                            <div class="label-setting">
+                                <label>正面标签：</label>
+                                <input type="text" id="custom-heads" value="正面" maxlength="6">
+                            </div>
+                            <div class="label-setting">
+                                <label>反面标签：</label>
+                                <input type="text" id="custom-tails" value="反面" maxlength="6">
+                            </div>
+                            <button class="secondary-btn" id="apply-labels">应用标签</button>
+                            <button class="secondary-btn" id="reset-labels">重置默认</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>音效设置</h3>
+                        <div class="sound-settings">
+                            <label class="toggle-option">
+                                <input type="checkbox" id="sound-enabled" checked>
+                                <span class="toggle-slider"></span>
+                                <span>启用音效</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
